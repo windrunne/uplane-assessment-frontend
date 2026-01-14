@@ -6,52 +6,73 @@ module.exports = {
       fontFamily: {
         display: ['Clash Display', 'system-ui', 'sans-serif'],
         body: ['Satoshi', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
-        midnight: {
-          50: '#f0f4f8',
-          100: '#d9e2ec',
-          200: '#bcccdc',
-          300: '#9fb3c8',
-          400: '#829ab1',
-          500: '#627d98',
-          600: '#486581',
-          700: '#334e68',
-          800: '#243b53',
-          900: '#102a43',
-          950: '#0a1929',
+        // Rich dark palette with warm accents
+        void: {
+          50: '#f7f7f8',
+          100: '#ececf1',
+          200: '#d9d9e3',
+          300: '#c5c5d2',
+          400: '#acacbe',
+          500: '#8e8ea0',
+          600: '#6e6e80',
+          700: '#4a4a5a',
+          800: '#2d2d3a',
+          900: '#1a1a24',
+          950: '#0d0d12',
         },
-        coral: {
-          400: '#ff8a80',
-          500: '#ff5252',
-          600: '#ff1744',
+        ember: {
+          300: '#fca5a5',
+          400: '#f87171',
+          500: '#ef4444',
+          600: '#dc2626',
         },
-        mint: {
-          400: '#69f0ae',
-          500: '#00e676',
-          600: '#00c853',
+        gold: {
+          300: '#fcd34d',
+          400: '#fbbf24',
+          500: '#f59e0b',
+          600: '#d97706',
+        },
+        jade: {
+          300: '#6ee7b7',
+          400: '#34d399',
+          500: '#10b981',
+          600: '#059669',
+        },
+        electric: {
+          300: '#a5b4fc',
+          400: '#818cf8',
+          500: '#6366f1',
+          600: '#4f46e5',
         },
       },
       animation: {
-        'gradient-x': 'gradient-x 15s ease infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'shimmer': 'shimmer 2s linear infinite',
+        'float': 'float 8s ease-in-out infinite',
+        'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+        'slide-up': 'slide-up 0.5s ease-out',
+        'fade-in': 'fade-in 0.6s ease-out',
+        'shimmer': 'shimmer 2.5s linear infinite',
+        'spin-slow': 'spin 8s linear infinite',
       },
       keyframes: {
-        'gradient-x': {
-          '0%, 100%': {
-            'background-size': '200% 200%',
-            'background-position': 'left center',
-          },
-          '50%': {
-            'background-size': '200% 200%',
-            'background-position': 'right center',
-          },
-        },
         float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' },
+          '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+          '33%': { transform: 'translateY(-12px) rotate(1deg)' },
+          '66%': { transform: 'translateY(8px) rotate(-1deg)' },
+        },
+        'glow-pulse': {
+          '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+          '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+        },
+        'slide-up': {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
         },
         shimmer: {
           '0%': { backgroundPosition: '-200% 0' },
@@ -59,9 +80,13 @@ module.exports = {
         },
       },
       backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'mesh-gradient': 
-          'radial-gradient(at 40% 20%, hsla(280,80%,50%,0.3) 0px, transparent 50%), radial-gradient(at 80% 0%, hsla(189,80%,50%,0.25) 0px, transparent 50%), radial-gradient(at 0% 50%, hsla(355,80%,50%,0.2) 0px, transparent 50%), radial-gradient(at 80% 50%, hsla(240,80%,50%,0.25) 0px, transparent 50%), radial-gradient(at 0% 100%, hsla(22,80%,50%,0.2) 0px, transparent 50%)',
+        'noise': "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")",
+      },
+      boxShadow: {
+        'glow-ember': '0 0 40px -8px rgba(239, 68, 68, 0.4)',
+        'glow-gold': '0 0 40px -8px rgba(245, 158, 11, 0.4)',
+        'glow-jade': '0 0 40px -8px rgba(16, 185, 129, 0.4)',
+        'inner-light': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.05)',
       },
     },
   },

@@ -1,75 +1,75 @@
 import { motion } from 'framer-motion';
-import { PhotoIcon } from '@heroicons/react/24/outline';
+import { SparklesIcon } from '@heroicons/react/24/solid';
 
 export function Header() {
   return (
-    <header className="relative mb-16">
-      {/* Background decoration */}
+    <header className="relative mb-20">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-coral-500/5 rounded-full blur-3xl" />
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
+        <div className="orb orb-gold w-[500px] h-[500px] -top-48 -left-24 animate-float" />
+        <div className="orb orb-electric w-[400px] h-[400px] -top-32 right-0 animate-float animate-delay-300" />
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="relative text-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        className="relative"
       >
-        {/* Logo */}
         <motion.div
-          initial={{ scale: 0.8 }}
-          animate={{ scale: 1 }}
-          transition={{ type: 'spring', stiffness: 200, delay: 0.1 }}
-          className="inline-flex items-center gap-3 mb-8"
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
+          className="flex items-center justify-center gap-3 mb-12"
         >
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-coral-400 to-purple-500 flex items-center justify-center shadow-lg shadow-coral-500/25">
-            <PhotoIcon className="w-6 h-6 text-white" />
+          <div className="relative">
+            <div className="absolute inset-0 bg-gold-500/30 blur-xl rounded-full" />
+            <div className="relative w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center rotate-3 shadow-lg">
+              <SparklesIcon className="w-6 h-6 text-void-950" />
+            </div>
           </div>
-          <span className="text-2xl font-display font-bold text-white">Uplane</span>
+          <span className="text-xl font-display font-bold tracking-tight text-void-100">
+            Uplane
+          </span>
         </motion.div>
 
-        {/* Title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-6"
-        >
-          <span className="text-white">Image </span>
-          <span className="text-gradient">Transform</span>
-          <span className="text-white"> Studio</span>
-        </motion.h1>
-
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed"
-        >
-          Upload your image and watch the magic happen. We'll remove the background and flip it horizontally in seconds.
-        </motion.p>
-
-        {/* Feature pills */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-3 mt-8"
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="text-center max-w-4xl mx-auto"
         >
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full glass">
-            <div className="w-2 h-2 rounded-full bg-mint-400 animate-pulse" />
-            <span className="text-sm text-white/80">Background Removal</span>
-          </div>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full glass">
-            <div className="w-2 h-2 rounded-full bg-coral-400 animate-pulse" />
-            <span className="text-sm text-white/80">Horizontal Flip</span>
-          </div>
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full glass">
-            <div className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
-            <span className="text-sm text-white/80">Instant URL</span>
-          </div>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold tracking-tight leading-[1.1] mb-6">
+            <span className="text-void-100">Transform your</span>
+            <br />
+            <span className="text-shine">images instantly</span>
+          </h1>
+          
+          <p className="text-lg sm:text-xl text-void-400 max-w-xl mx-auto leading-relaxed">
+            Drop an image, remove its background, and flip it horizontally — 
+            all in one seamless workflow.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+          className="flex flex-wrap items-center justify-center gap-3 mt-10"
+        >
+          {[
+            { label: 'AI Background Removal', color: 'bg-jade-500' },
+            { label: 'Horizontal Flip', color: 'bg-electric-500' },
+            { label: 'Instant Download', color: 'bg-gold-500' },
+          ].map((feature, i) => (
+            <div
+              key={feature.label}
+              className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-void-800/50 border border-void-700/50"
+              style={{ animationDelay: `${i * 100}ms` }}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${feature.color}`} />
+              <span className="text-sm text-void-300 font-medium">{feature.label}</span>
+            </div>
+          ))}
         </motion.div>
       </motion.div>
     </header>

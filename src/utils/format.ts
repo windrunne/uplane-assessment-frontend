@@ -1,6 +1,4 @@
-/**
- * Format a date string to a human-readable format
- */
+
 export function formatDate(dateString: string): string {
   return new Date(dateString).toLocaleDateString('en-US', {
     month: 'short',
@@ -10,9 +8,6 @@ export function formatDate(dateString: string): string {
   });
 }
 
-/**
- * Format file size to human-readable format
- */
 export function formatFileSize(bytes: number): string {
   if (bytes === 0) return '0 Bytes';
   const k = 1024;
@@ -21,9 +16,6 @@ export function formatFileSize(bytes: number): string {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
-/**
- * Truncate filename if too long
- */
 export function truncateFilename(filename: string, maxLength: number = 30): string {
   if (filename.length <= maxLength) return filename;
   const ext = filename.split('.').pop() || '';

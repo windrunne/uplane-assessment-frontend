@@ -37,7 +37,6 @@ function App() {
   }, [fetchImages]);
 
   const handleFileSelect = (file: File) => {
-    // Create a preview URL for the file
     const previewUrl = URL.createObjectURL(file);
     const id = `pending-${Date.now()}`;
     
@@ -65,7 +64,6 @@ function App() {
       if (response.success && response.data) {
         setImages((prev) => [response.data!, ...prev]);
         showToast('Image transformed successfully!', 'success');
-        // Clean up pending image
         URL.revokeObjectURL(pendingImage.previewUrl);
         setPendingImage(null);
       } else {
@@ -85,16 +83,24 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-mesh-gradient">
-      {/* Animated background elements */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-coral-500/5 rounded-full blur-[120px] animate-blob" />
-        <div className="absolute top-3/4 right-1/4 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[120px] animate-blob animation-delay-2000" />
-        <div className="absolute bottom-1/4 left-1/2 w-[600px] h-[600px] bg-mint-500/5 rounded-full blur-[120px] animate-blob animation-delay-4000" />
+    <div className="min-h-screen bg-void-950 relative overflow-hidden">
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-gold-500/[0.03] rounded-full blur-[150px]" />
+        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-electric-500/[0.03] rounded-full blur-[150px]" />
       </div>
 
-      {/* Main content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24">
+      <div 
+        className="fixed inset-0 pointer-events-none opacity-[0.02]"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
+          `,
+          backgroundSize: '64px 64px',
+        }}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-16 lg:py-24">
         <Header />
         <UploadZone
           onFileSelect={handleFileSelect}
@@ -106,12 +112,12 @@ function App() {
         <ImageGallery images={images} onImageDeleted={handleImageDeleted} />
       </div>
 
-      {/* Footer */}
-      <footer className="relative z-10 text-center py-8 text-white/50 text-sm">
-        <p>Powered by remove.bg API • Built with React & TypeScript</p>
+      <footer className="relative z-10 text-center py-12 border-t border-void-800/50">
+        <p className="text-void-500 text-sm">
+          Powered by <span className="text-void-400">remove.bg</span> • Built with React & TypeScript
+        </p>
       </footer>
 
-      {/* Toast notifications */}
       <Toast
         message={toast.message}
         type={toast.type}

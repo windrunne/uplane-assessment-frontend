@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  CheckIcon,
-  XMarkIcon,
+  CheckCircleIcon,
+  XCircleIcon,
   InformationCircleIcon,
+  XMarkIcon,
 } from '@heroicons/react/24/outline';
 
 export type ToastType = 'success' | 'error' | 'info';
@@ -18,22 +19,36 @@ interface ToastProps {
 export function Toast({ message, type, isVisible, onClose }: ToastProps) {
   useEffect(() => {
     if (isVisible) {
-      const timer = setTimeout(onClose, 5000);
+      const timer = setTimeout(onClose, 4000);
       return () => clearTimeout(timer);
     }
   }, [isVisible, onClose]);
 
-  const colors = {
-    success: 'from-mint-500/20 to-mint-500/5 border-mint-500/30 text-mint-400',
-    error: 'from-coral-500/20 to-coral-500/5 border-coral-500/30 text-coral-400',
-    info: 'from-blue-500/20 to-blue-500/5 border-blue-500/30 text-blue-400',
+  const config = {
+    success: {
+      icon: CheckCircleIcon,
+      bg: 'bg-jade-500/10',
+      border: 'border-jade-500/30',
+      iconColor: 'text-jade-400',
+      glow: 'shadow-glow-jade',
+    },
+    error: {
+      icon: XCircleIcon,
+      bg: 'bg-ember-500/10',
+      border: 'border-ember-500/30',
+      iconColor: 'text-ember-400',
+      glow: '',
+    },
+    info: {
+      icon: InformationCircleIcon,
+      bg: 'bg-electric-500/10',
+      border: 'border-electric-500/30',
+      iconColor: 'text-electric-400',
+      glow: '',
+    },
   };
 
-  const icons = {
-    success: <CheckIcon className="w-5 h-5" />,
-    error: <XMarkIcon className="w-5 h-5" />,
-    info: <InformationCircleIcon className="w-5 h-5" />,
-  };
+  const { icon: Icon, bg, border, iconColor } = config[type];
 
   return (
     <AnimatePresence>
@@ -44,20 +59,18 @@ export function Toast({ message, type, isVisible, onClose }: ToastProps) {
           exit={{ opacity: 0, y: -20, x: '-50%' }}
           className="fixed top-6 left-1/2 z-50"
         >
-          <div
-            className={`
-              flex items-center gap-3 px-5 py-3.5 rounded-2xl
-              backdrop-blur-xl bg-gradient-to-r border
-              ${colors[type]}
-            `}
-          >
-            {icons[type]}
-            <span className="text-sm font-medium text-white">{message}</span>
+          <div className={`
+            flex items-center gap-3 px-5 py-3.5 rounded-xl
+            backdrop-blur-xl ${bg} border ${border}
+            shadow-lg
+          `}>
+            <Icon className={`w-5 h-5 ${iconColor} flex-shrink-0`} />
+            <span className="text-sm font-medium text-void-100">{message}</span>
             <button
               onClick={onClose}
-              className="ml-2 p-1 rounded-lg hover:bg-white/10 transition-colors"
+              className="ml-1 p-1 rounded-md hover:bg-void-700/50 transition-colors"
             >
-              <XMarkIcon className="w-4 h-4 text-white/50" />
+              <XMarkIcon className="w-4 h-4 text-void-400" />
             </button>
           </div>
         </motion.div>

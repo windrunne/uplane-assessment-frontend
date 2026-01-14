@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowDownTrayIcon,
   TrashIcon,
-  ClipboardDocumentIcon,
   CheckIcon,
   ExclamationTriangleIcon,
   ArrowPathIcon,
+  LinkIcon,
 } from '@heroicons/react/24/outline';
 import { ImageRecord } from '../types';
 import { api } from '../services/api';
@@ -44,16 +44,24 @@ export function ImageCard({ image, onDelete }: ImageCardProps) {
     }
   };
 
+  const statusConfig = {
+    completed: { label: 'Ready', class: 'bg-jade-500/15 text-jade-400 border-jade-500/30' },
+    processing: { label: 'Processing', class: 'bg-gold-500/15 text-gold-400 border-gold-500/30' },
+    failed: { label: 'Failed', class: 'bg-ember-500/15 text-ember-400 border-ember-500/30' },
+    pending: { label: 'Pending', class: 'bg-void-500/15 text-void-400 border-void-500/30' },
+  };
+
+  const status = statusConfig[image.status] || statusConfig.pending;
+
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-      className="group glass rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-300"
+      exit={{ opacity: 0, scale: 0.95 }}
+      className="group panel overflow-hidden hover-glow"
     >
-      {/* Image Preview */}
-      <div className="relative aspect-square checkered-bg overflow-hidden">
+      <div className="relative aspect-square transparency-grid overflow-hidden">
         {image.status === 'completed' ? (
           <img
             src={imageUrl}
@@ -62,129 +70,121 @@ export function ImageCard({ image, onDelete }: ImageCardProps) {
           />
         ) : image.status === 'processing' ? (
           <div className="absolute inset-0 flex items-center justify-center">
-            <ArrowPathIcon className="w-12 h-12 text-coral-400 animate-spin" />
+            <div className="relative">
+              <div className="absolute inset-0 bg-gold-500/20 blur-xl rounded-full animate-glow-pulse" />
+              <ArrowPathIcon className="relative w-10 h-10 text-gold-400 animate-spin" />
+            </div>
           </div>
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-coral-400">
-            <ExclamationTriangleIcon className="w-12 h-12" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+            <ExclamationTriangleIcon className="w-10 h-10 text-ember-400" />
+            <span className="text-sm text-ember-400">Processing failed</span>
           </div>
         )}
 
-        {/* Overlay on hover */}
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-gradient-to-t from-void-950 via-void-950/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         
-        {/* Action buttons */}
-        <AnimatePresence>
-          {image.status === 'completed' && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              className="absolute bottom-4 left-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        {image.status === 'completed' && (
+          <div className="absolute bottom-0 left-0 right-0 p-4 flex gap-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+            <a
+              href={imageUrl}
+              download={`uplane-${image.id}.png`}
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg bg-void-800/90 border border-void-600/50 text-void-200 text-sm font-medium hover:bg-void-700 hover:text-void-100 transition-colors"
             >
-              <a
-                href={imageUrl}
-                download={`${image.id}.png`}
-                className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-medium hover:bg-white/20 transition-colors"
-              >
-                <ArrowDownTrayIcon className="w-4 h-4" />
-                Download
-              </a>
-              <button
-                onClick={() => setShowDeleteConfirm(true)}
-                className="p-2.5 rounded-xl bg-coral-500/20 backdrop-blur-sm border border-coral-500/30 text-coral-400 hover:bg-coral-500/30 transition-colors"
-              >
-                <TrashIcon className="w-4 h-4" />
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* Info */}
-      <div className="p-4 space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h3 className="font-medium text-white truncate" title={image.originalName}>
-              {image.originalName}
-            </h3>
-            <p className="text-xs text-white/50 mt-1">
-              {formatDate(image.createdAt)}
-            </p>
+              <ArrowDownTrayIcon className="w-4 h-4" />
+              Download
+            </a>
+            <button
+              onClick={() => setShowDeleteConfirm(true)}
+              className="p-2.5 rounded-lg bg-ember-500/10 border border-ember-500/30 text-ember-400 hover:bg-ember-500/20 transition-colors"
+            >
+              <TrashIcon className="w-4 h-4" />
+            </button>
           </div>
-          <span
-            className={`flex-shrink-0 px-2 py-1 rounded-full text-xs font-medium ${
-              image.status === 'completed'
-                ? 'bg-mint-500/20 text-mint-400'
-                : image.status === 'processing'
-                ? 'bg-amber-500/20 text-amber-400'
-                : 'bg-coral-500/20 text-coral-400'
-            }`}
-          >
-            {image.status === 'completed' ? 'Ready' : image.status === 'processing' ? 'Processing' : 'Failed'}
+        )}
+
+        <div className="absolute top-3 right-3">
+          <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border ${status.class}`}>
+            {status.label}
           </span>
         </div>
+      </div>
 
-        {/* URL copy section */}
+      <div className="p-4 space-y-3 border-t border-void-700/30">
+        <div>
+          <h3 className="font-medium text-void-200 truncate text-sm" title={image.originalName}>
+            {image.originalName}
+          </h3>
+          <p className="text-xs text-void-500 mt-0.5 font-mono">
+            {formatDate(image.createdAt)}
+          </p>
+        </div>
+
         {image.status === 'completed' && (
           <button
             onClick={handleCopy}
-            className="w-full flex items-center gap-2 p-3 rounded-xl bg-midnight-800/50 border border-white/5 hover:border-white/10 transition-colors group/copy"
+            className="w-full flex items-center gap-3 p-3 rounded-lg bg-void-800/30 border border-void-700/30 hover:border-void-600/50 transition-colors group/copy"
           >
-            <div className="flex-1 text-left truncate text-xs text-white/50 font-mono">
-              {shareableUrl}
-            </div>
-            <div className={`flex-shrink-0 transition-colors ${copied ? 'text-mint-400' : 'text-white/40 group-hover/copy:text-white'}`}>
+            <LinkIcon className="w-4 h-4 text-void-500 flex-shrink-0" />
+            <span className="flex-1 text-left truncate text-xs text-void-500 font-mono">
+              {image.id.slice(0, 8)}...{image.id.slice(-4)}
+            </span>
+            <span className={`text-xs font-medium transition-colors ${copied ? 'text-jade-400' : 'text-void-500 group-hover/copy:text-gold-400'}`}>
               {copied ? (
-                <CheckIcon className="w-4 h-4" />
+                <span className="flex items-center gap-1">
+                  <CheckIcon className="w-3.5 h-3.5" />
+                  Copied
+                </span>
               ) : (
-                <ClipboardDocumentIcon className="w-4 h-4" />
+                'Copy URL'
               )}
-            </div>
+            </span>
           </button>
         )}
 
         {image.status === 'failed' && image.error && (
-          <p className="text-xs text-coral-400 bg-coral-500/10 rounded-lg p-2">
+          <p className="text-xs text-ember-400 bg-ember-500/10 border border-ember-500/20 rounded-lg p-3">
             {image.error}
           </p>
         )}
       </div>
 
-      {/* Delete confirmation modal */}
       <AnimatePresence>
         {showDeleteConfirm && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-midnight-950/80 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-void-950/90 backdrop-blur-sm"
             onClick={() => setShowDeleteConfirm(false)}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+              exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass rounded-2xl p-6 max-w-sm w-full"
+              className="panel p-6 max-w-sm w-full"
             >
-              <h3 className="text-lg font-display font-semibold text-white mb-2">
-                Delete Image?
+              <div className="w-12 h-12 rounded-full bg-ember-500/10 border border-ember-500/30 flex items-center justify-center mx-auto mb-4">
+                <TrashIcon className="w-6 h-6 text-ember-400" />
+              </div>
+              <h3 className="text-lg font-display font-semibold text-void-100 text-center mb-2">
+                Delete this image?
               </h3>
-              <p className="text-white/60 text-sm mb-6">
-                This action cannot be undone. The image will be permanently removed.
+              <p className="text-void-400 text-sm text-center mb-6">
+                This action cannot be undone. The image and its URL will be permanently removed.
               </p>
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowDeleteConfirm(false)}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-white/5 border border-white/10 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+                  className="btn-secondary flex-1"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleDelete}
                   disabled={isDeleting}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-coral-500 text-white text-sm font-medium hover:bg-coral-600 transition-colors disabled:opacity-50"
+                  className="flex-1 px-6 py-3 rounded-xl font-semibold bg-ember-500 text-white hover:bg-ember-600 transition-colors disabled:opacity-50"
                 >
                   {isDeleting ? 'Deleting...' : 'Delete'}
                 </button>
